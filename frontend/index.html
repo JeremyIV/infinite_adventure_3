@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Minimal Greeting App</title>
+  <style>
+    body { font-family: sans-serif; margin: 2rem; }
+    label, input, button { font-size: 1rem; }
+    #result { margin-top: 1rem; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h1>Greeting Demo</h1>
+  <label for="name">Your name:</label>
+  <input id="name" type="text" placeholder="Alice">
+  <button id="send">Submit</button>
+  <div id="result"></div>
+
+  <script>
+    const btn = document.getElementById('send');
+    const nameInput = document.getElementById('name');
+    const result = document.getElementById('result');
+
+    btn.addEventListener('click', async () => {
+      const name = encodeURIComponent(nameInput.value.trim() || 'world');
+      const url = `http://localhost:5000/greet?name=${name}`;
+      result.textContent = '...';
+      try {
+        const resp = await fetch(url, { method: 'GET' });
+        if (!resp.ok) {
+          throw new Error('HTTP ' + resp.status);
+        }
+        const text = await resp.text();
+        result.textContent = text;
+      } catch (err) {
+        result.textContent = 'Request failed: ' + err.message;
+      }
+    });
+  </script>
+</body>
+</html>
